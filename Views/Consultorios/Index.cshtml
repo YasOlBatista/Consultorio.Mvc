@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Consultorio.Mvc.Models.ConsultorioView>
+
+<h1>Lista de Consultórios</h1>
+<a href="/Consultorios/CriarConsultorio" class="btn btn-primary mb-3">Novo Consultorio</a>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Nome</th>
+            <th>Cep</th>
+            <th>Logradouro</th>
+            <th>Bairro</th>
+            <th>Localidade</th>
+            <th>Uf</th>
+            <th>Numero</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Nome</td>
+                <td>@c.Cep</td>
+                <td>@c.Logradouro</td>
+                <td>@c.Bairro</td>
+                <td>@c.Localidade</td>
+                <td>@c.Uf</td>
+                <td>@c.Numero</td>
+                <td>
+                    <a href="/Consultorios/EditarConsultorio/@c.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a href="/Consultorios/DeletarConsultorio/@c.Id" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
